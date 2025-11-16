@@ -572,7 +572,7 @@ public:
 protected:
     //==============================================================================
     /** This is used to control access to the rendering callback and the note trigger methods. */
-    CriticalSection lock;
+    // CriticalSection lock;
 
     OwnedArray<SynthesiserVoice> voices;
     ReferenceCountedArray<SynthesiserSound> sounds;

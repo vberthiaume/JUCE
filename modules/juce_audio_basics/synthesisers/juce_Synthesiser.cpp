@@ -98,13 +98,13 @@ Synthesiser::~Synthesiser()
 //==============================================================================
 SynthesiserVoice* Synthesiser::getVoice (const int index) const
 {
-    const ScopedLock sl (lock);
+    //const ScopedLock sl (lock);
     return voices [index];
 }
 
 void Synthesiser::clearVoices()
 {
-    const ScopedLock sl (lock);
+    //const ScopedLock sl (lock);
     voices.clear();
 }
 
@@ -113,7 +113,7 @@ SynthesiserVoice* Synthesiser::addVoice (SynthesiserVoice* const newVoice)
     SynthesiserVoice* voice;
 
     {
-        const ScopedLock sl (lock);
+        //const ScopedLock sl (lock);
         newVoice->setCurrentPlaybackSampleRate (sampleRate);
         voice = voices.add (newVoice);
     }
@@ -128,25 +128,25 @@ SynthesiserVoice* Synthesiser::addVoice (SynthesiserVoice* const newVoice)
 
 void Synthesiser::removeVoice (const int index)
 {
-    const ScopedLock sl (lock);
+    //const ScopedLock sl (lock);
     voices.remove (index);
 }
 
 void Synthesiser::clearSounds()
 {
-    const ScopedLock sl (lock);
+    //const ScopedLock sl (lock);
     sounds.clear();
 }
 
 SynthesiserSound* Synthesiser::addSound (const SynthesiserSound::Ptr& newSound)
 {
-    const ScopedLock sl (lock);
+    //const ScopedLock sl (lock);
     return sounds.add (newSound);
 }
 
 void Synthesiser::removeSound (const int index)
 {
-    const ScopedLock sl (lock);
+    //const ScopedLock sl (lock);
     sounds.remove (index);
 }
 
@@ -167,7 +167,7 @@ void Synthesiser::setCurrentPlaybackSampleRate (const double newRate)
 {
     if (! approximatelyEqual (sampleRate, newRate))
     {
-        const ScopedLock sl (lock);
+        //const ScopedLock sl (lock);
         allNotesOff (0, false);
         sampleRate = newRate;
 
@@ -190,7 +190,7 @@ void Synthesiser::processNextBlock (AudioBuffer<floatType>& outputAudio,
 
     bool firstEvent = true;
 
-    const ScopedLock sl (lock);
+    ////const ScopedLock sl (lock);
 
     for (; numSamples > 0; ++midiIterator)
     {
@@ -308,7 +308,7 @@ void Synthesiser::noteOn (const int midiChannel,
                           const int midiNoteNumber,
                           const float velocity)
 {
-    const ScopedLock sl (lock);
+    //const ScopedLock sl (lock);
 
     for (auto* sound : sounds)
     {
@@ -365,7 +365,7 @@ void Synthesiser::noteOff (const int midiChannel,
                            const float velocity,
                            const bool allowTailOff)
 {
-    const ScopedLock sl (lock);
+    //const ScopedLock sl (lock);
 
     for (auto* voice : voices)
     {
@@ -391,7 +391,7 @@ void Synthesiser::noteOff (const int midiChannel,
 
 void Synthesiser::allNotesOff (const int midiChannel, const bool allowTailOff)
 {
-    const ScopedLock sl (lock);
+    //const ScopedLock sl (lock);
 
     for (auto* voice : voices)
         if (midiChannel <= 0 || voice->isPlayingChannel (midiChannel))
@@ -402,7 +402,7 @@ void Synthesiser::allNotesOff (const int midiChannel, const bool allowTailOff)
 
 void Synthesiser::handlePitchWheel (const int midiChannel, const int wheelValue)
 {
-    const ScopedLock sl (lock);
+    //const ScopedLock sl (lock);
 
     for (auto* voice : voices)
         if (midiChannel <= 0 || voice->isPlayingChannel (midiChannel))
@@ -421,7 +421,7 @@ void Synthesiser::handleController (const int midiChannel,
         default:    break;
     }
 
-    const ScopedLock sl (lock);
+    //const ScopedLock sl (lock);
 
     for (auto* voice : voices)
         if (midiChannel <= 0 || voice->isPlayingChannel (midiChannel))
@@ -430,7 +430,7 @@ void Synthesiser::handleController (const int midiChannel,
 
 void Synthesiser::handleAftertouch (int midiChannel, int midiNoteNumber, int aftertouchValue)
 {
-    const ScopedLock sl (lock);
+    //const ScopedLock sl (lock);
 
     for (auto* voice : voices)
         if (voice->getCurrentlyPlayingNote() == midiNoteNumber
@@ -440,7 +440,7 @@ void Synthesiser::handleAftertouch (int midiChannel, int midiNoteNumber, int aft
 
 void Synthesiser::handleChannelPressure (int midiChannel, int channelPressureValue)
 {
-    const ScopedLock sl (lock);
+    //const ScopedLock sl (lock);
 
     for (auto* voice : voices)
         if (midiChannel <= 0 || voice->isPlayingChannel (midiChannel))
@@ -450,7 +450,7 @@ void Synthesiser::handleChannelPressure (int midiChannel, int channelPressureVal
 void Synthesiser::handleSustainPedal (int midiChannel, bool isDown)
 {
     jassert (midiChannel > 0 && midiChannel <= 16);
-    const ScopedLock sl (lock);
+    //const ScopedLock sl (lock);
 
     if (isDown)
     {
@@ -480,7 +480,7 @@ void Synthesiser::handleSustainPedal (int midiChannel, bool isDown)
 void Synthesiser::handleSostenutoPedal (int midiChannel, bool isDown)
 {
     jassert (midiChannel > 0 && midiChannel <= 16);
-    const ScopedLock sl (lock);
+    //const ScopedLock sl (lock);
 
     for (auto* voice : voices)
     {
@@ -510,7 +510,7 @@ SynthesiserVoice* Synthesiser::findFreeVoice (SynthesiserSound* soundToPlay,
                                               int midiChannel, int midiNoteNumber,
                                               const bool stealIfNoneAvailable) const
 {
-    const ScopedLock sl (lock);
+    //const ScopedLock sl (lock);
 
     for (auto* voice : voices)
         if ((! voice->isVoiceActive()) && voice->canPlaySound (soundToPlay))
